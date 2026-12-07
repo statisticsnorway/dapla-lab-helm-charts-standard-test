@@ -27,8 +27,8 @@
         "version" : {
           "description" : "Marimo-versjon",
           "type" : "string",
-          "default" : "latest-2026.11.18T12_36Z",
-          "listEnum" : [ "latest-2026.11.18T12_36Z" ],
+          "default" : "latest-2026.12.07T11_50Z",
+          "listEnum" : [ "latest-2026.12.07T11_50Z" ],
           "render" : "list",
           "pattern" : "^[a-zA-Z0-9-_.:/]+$"
         },

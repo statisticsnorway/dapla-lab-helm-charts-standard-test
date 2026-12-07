@@ -3,7 +3,7 @@ global:
 tjeneste:
   githubRepo: ''
   startupCommand: edit
-  version: latest-2026.10.26T01_31Z
+  version: latest-2026.12.07T11_50Z
   image:
     pullPolicy: IfNotPresent
 security:
