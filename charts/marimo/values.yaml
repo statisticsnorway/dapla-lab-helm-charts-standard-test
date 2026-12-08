@@ -1,7 +1,7 @@
 global:
   suspend: false
 tjeneste:
-  version: latest-2026.12.07T11_50Z
+  version: latest-2026.12.08T09_05Z
   image:
     pullPolicy: IfNotPresent
   githubRepo: ''

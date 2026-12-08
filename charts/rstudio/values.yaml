@@ -1,7 +1,7 @@
 global:
   suspend: false
 tjeneste:
-  version: r4.6.0-2026.12.07T12_18Z
+  version: r4.6.0-2026.12.08T09_34Z
   image:
     pullPolicy: IfNotPresent
 security:

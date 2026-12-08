@@ -116,8 +116,8 @@
           "title" : "Versjon",
           "description" : "Versjon av Python og R i tjenesten",
           "type" : "string",
-          "default" : "r4.6.0-2026.12.07T12_18Z",
-          "listEnum" : [ "r4.6.0-2026.12.07T12_18Z", "r4.4.0-2026.12.07T12_19Z" ],
+          "default" : "r4.6.0-2026.12.08T09_34Z",
+          "listEnum" : [ "r4.6.0-2026.12.08T09_34Z", "r4.4.0-2026.12.08T10_36Z" ],
           "render" : "list",
           "pattern" : "^[a-zA-Z0-9-_.:/]+$"
         },

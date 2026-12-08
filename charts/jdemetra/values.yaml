@@ -1,7 +1,7 @@
 global:
   suspend: false
 tjeneste:
-  version: jd2.2.5-2026.12.07T11_51Z
+  version: jd2.2.5-2026.12.08T09_05Z
   pullPolicy: Always
 security:
   networkPolicy:

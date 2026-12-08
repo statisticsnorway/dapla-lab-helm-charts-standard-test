@@ -28,8 +28,8 @@
           "title" : "Versjon",
           "description" : "JDemetra versjon",
           "type" : "string",
-          "default" : "jd2.2.5-2026.12.07T11_51Z",
-          "listEnum" : [ "jd2.2.5-2026.12.07T11_51Z", "jd3.9.0-2026.12.07T11_50Z" ],
+          "default" : "jd2.2.5-2026.12.08T09_05Z",
+          "listEnum" : [ "jd2.2.5-2026.12.08T09_05Z", "jd3.9.0-2026.12.08T09_04Z" ],
           "render" : "list",
           "pattern" : "^[a-zA-Z0-9-_.:/]+$"
         }
