@@ -4,7 +4,6 @@ on:
   pull_request:
     branches:
     - main
-  merge_group:
 
 jobs:
   lint-test:
@@ -61,8 +60,8 @@ jobs:
       shell: bash
       run: |
         # Build a JSON matrix of chart directory names changed in this PR, without hardcoding chart names.
-        base="${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}"
-        head="${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}"
+        base="${{ github.event.pull_request.base.sha }}"
+        head="${{ github.event.pull_request.head.sha }}"
 
         charts=$(
           git diff --name-only "$base" "$head" -- 'charts/**' |
