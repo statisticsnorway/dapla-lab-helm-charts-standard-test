@@ -8,3 +8,9 @@
 # review when someone opens a pull request.
 #
 * @statisticsnorway/dapla-platform-developers
+
+# AGENTS.md files anywhere in the repo require approval from tech coaches.
+**/AGENTS.md @statisticsnorway/tech-coach-developers
+
+# No code owner, so Dependabot github-actions bumps only need the normal approval.
+/.github/workflows/

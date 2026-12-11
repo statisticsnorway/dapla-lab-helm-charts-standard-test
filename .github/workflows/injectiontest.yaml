@@ -5,6 +5,7 @@ on:
     paths:
       - 'charts/**'
       - 'test/injection_test.py'
+  merge_group:
 
 permissions:
   contents: 'read'
