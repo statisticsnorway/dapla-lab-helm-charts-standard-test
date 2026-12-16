@@ -5,7 +5,12 @@
     "/etc/opencode/AGENTS.md"
   ],
   "update": "disable", // Disable opencode autoupdates
-  "model": "vertex/gemini-3.5-flash",
+  "model": "vertex/gemini-4-argon",
+  // Use the cheaper model for lightweight background tasks
+  "agents": {
+    "title": { "model": "vertex/gemini-3.5-flash" },
+    "summary": { "model": "vertex/gemini-3.5-flash" }
+  },
   // We define our own custom provider so that we can allowlist it and a couple of models
   "providers": {
     "vertex": {
