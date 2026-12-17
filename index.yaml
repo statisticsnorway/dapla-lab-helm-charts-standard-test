@@ -12551,6 +12551,30 @@ entries:
   - annotations:
       environment: test
     apiVersion: v2
+    created: "2026-12-17T15:09:38.793216882Z"
+    dependencies:
+    - name: library-chart
+      repository: https://statisticsnorway.github.io/dapla-lab-helm-charts-library
+      version: 4.8.1
+    description: Dashboards med Marimo notebooks.
+    digest: 1f9301a96d9959c8d4a155ebac8536be8075e9e7bfd16053976e63b6b5356e8a
+    home: https://manual.dapla.ssb.no/statistikkere/marimo-dashboard.html
+    icon: https://raw.githubusercontent.com/marimo-team/marimo/main/docs/_static/marimo-logotype-thick.svg
+    keywords:
+    - Marimo
+    - Dashboard
+    - Python
+    name: marimo-dashboard
+    sources:
+    - https://github.com/statisticsnorway/dapla-lab-images
+    - https://github.com/statisticsnorway/dapla-lab-helm-charts-library
+    type: application
+    urls:
+    - https://github.com/statisticsnorway/dapla-lab-helm-charts-standard-test/releases/download/marimo-dashboard-1.1.6/marimo-dashboard-1.1.6.tgz
+    version: 1.1.6
+  - annotations:
+      environment: test
+    apiVersion: v2
     created: "2026-12-08T11:15:09.507793403Z"
     dependencies:
     - name: library-chart
@@ -19292,4 +19316,4 @@ entries:
     urls:
     - https://github.com/statisticsnorway/dapla-lab-helm-charts-standard-test/releases/download/vscode-python-0.15.0/vscode-python-0.15.0.tgz
     version: 0.15.0
-generated: "2026-12-17T14:18:17.987814003Z"
+generated: "2026-12-17T15:09:38.793891449Z"
