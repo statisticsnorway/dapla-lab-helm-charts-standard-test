@@ -13688,6 +13688,28 @@ entries:
     version: 0.0.1
   rstudio:
   - apiVersion: v2
+    created: "2026-12-17T14:18:17.986322873Z"
+    dependencies:
+    - name: library-chart
+      repository: https://statisticsnorway.github.io/dapla-lab-helm-charts-library
+      version: 4.8.1
+    description: Minimal RStudio med R. Brukeren kan selv installere pakker.
+    digest: b7f0f8d5d552e4c88c33cad394750f1dc58672c50d75fcfe729a9cb40a47df34
+    home: https://manual.dapla.ssb.no/statistikkere/rstudio.html
+    icon: https://minio.lab.sspcloud.fr/projet-onyxia/assets/servicesImg/rstudio.png
+    keywords:
+    - RStudio
+    - R
+    name: rstudio
+    sources:
+    - https://github.com/statisticsnorway/dapla-lab-helm-charts-standard-test
+    - https://github.com/statisticsnorway/dapla-lab-helm-charts-library
+    - https://github.com/statisticsnorway/dapla-lab-images
+    type: application
+    urls:
+    - https://github.com/statisticsnorway/dapla-lab-helm-charts-standard-test/releases/download/rstudio-0.15.37/rstudio-0.15.37.tgz
+    version: 0.15.37
+  - apiVersion: v2
     created: "2026-12-08T11:15:09.908406758Z"
     dependencies:
     - name: library-chart
@@ -19270,4 +19292,4 @@ entries:
     urls:
     - https://github.com/statisticsnorway/dapla-lab-helm-charts-standard-test/releases/download/vscode-python-0.15.0/vscode-python-0.15.0.tgz
     version: 0.15.0
-generated: "2026-12-08T11:15:10.122892151Z"
+generated: "2026-12-17T14:18:17.987814003Z"
