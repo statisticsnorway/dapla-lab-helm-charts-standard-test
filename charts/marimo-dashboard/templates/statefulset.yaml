@@ -89,7 +89,7 @@ spec:
           image: {{ printf "europe-north1-docker.pkg.dev/artifact-registry-5n/dapla-lab-docker/onyxia/marimo:%v" .Values.tjeneste.version | quote }}
           command: ["/bin/sh","-c"]
           args:
-            - {{ printf "%v uvx --with marimo==0.25.2 --with marimo-studio==0.4.1 marimo %v %v --sandbox --watch --host 0.0.0.0 --port 8080 --headless --no-token --allow-origins https://%s" .Values.init.standardInitPath .Values.tjeneste.startupCommand $projectFolder .Values.istio.hostname | quote }}
+            - {{ printf "%v uvx --with marimo==0.25.2 --with marimo-studio==0.4.2 marimo %v %v --sandbox --watch --host 0.0.0.0 --port 8080 --headless --no-token --allow-origins https://%s" .Values.init.standardInitPath .Values.tjeneste.startupCommand $projectFolder .Values.istio.hostname | quote }}
           imagePullPolicy: {{ .Values.tjeneste.image.pullPolicy | quote }}
           env:
             {{- include "library-chart.commonEnvVars" . | nindent 12 }}
