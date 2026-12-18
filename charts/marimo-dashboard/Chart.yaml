@@ -6,8 +6,6 @@ keywords:
   - Marimo
   - Dashboard
   - Python
-annotations:
-  environment: test
 home: https://manual.dapla.ssb.no/statistikkere/marimo-dashboard.html
 sources:
   - https://github.com/statisticsnorway/dapla-lab-images
