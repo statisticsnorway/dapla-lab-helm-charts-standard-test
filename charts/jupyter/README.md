@@ -1,6 +1,6 @@
 # jupyter
 
-![Version: 0.18.46](https://img.shields.io/badge/Version-0.18.46-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 0.18.47](https://img.shields.io/badge/Version-0.18.47-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
 Minimal Jupyterlab med Python og R. Brukeren kan selv installere pakker.
 
@@ -112,7 +112,7 @@ Minimal Jupyterlab med Python og R. Brukeren kan selv installere pakker.
 | suvDaplaApiUrl | string | `""` |  |
 | tjeneste.image.pullPolicy | string | `"IfNotPresent"` |  |
 | tjeneste.imageTags."r4.4.0-py313" | string | `"r4.4.0-py313-2026.12.08T09_58Z"` |  |
-| tjeneste.imageTags."r4.6.0-py313" | string | `"r4.6.0-py313-2026.12.08T09_58Z"` |  |
+| tjeneste.imageTags."r4.6.0-py313" | string | `"r4.6.0-py313-2026.12.21T02_20Z"` |  |
 | tjeneste.version | string | `"r4.6.0-py313"` |  |
 | tolerations | list | `[]` |  |
 | userAttributes.environmentVariableName | string | `"OIDC_TOKEN"` |  |

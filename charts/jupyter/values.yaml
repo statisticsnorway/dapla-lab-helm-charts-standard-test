@@ -3,7 +3,7 @@ global:
 tjeneste:
   version: r4.6.0-py313
   imageTags:
-    r4.6.0-py313: r4.6.0-py313-2026.12.08T09_58Z
+    r4.6.0-py313: r4.6.0-py313-2026.12.21T02_20Z
     r4.4.0-py313: r4.4.0-py313-2026.12.08T09_58Z
   image:
     pullPolicy: IfNotPresent
