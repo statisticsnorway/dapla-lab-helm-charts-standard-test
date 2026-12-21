@@ -17,13 +17,13 @@
       },
       // Allowed models
       "models": {
-        "gemini-3.5-flash": {},
-        "gemini-3.8-flash": {},
-        "gemini-4-argon": {},
-        "gemini-4-hydrogen": {},
-        "gemini-4-neon": {},
-        "gemini-4-carbon": {},
-        "gemini-helium": {},
+        "gemini-3.5-flash": { "modelID": "google/gemini-3.5-flash" },
+        "gemini-3.8-flash": { "modelID": "google/gemini-3.8-flash" },
+        "gemini-4-argon": { "modelID": "google/gemini-4-argon" },
+        "gemini-4-hydrogen": { "modelID": "google/gemini-4-hydrogen" },
+        "gemini-4-neon": { "modelID": "google/gemini-4-neon" },
+        "gemini-4-carbon": { "modelID": "google/gemini-4-carbon" },
+        "gemini-helium": { "modelID": "google/gemini-helium" },
       }
     }
   },
