@@ -101,9 +101,7 @@ Minimal VS Code med Python og R. Brukeren kan selv installere pakker etter behov
 | statbankTestEncryptUrl | string | `""` |  |
 | suvDaplaApiUrl | string | `""` |  |
 | tjeneste.image.pullPolicy | string | `"IfNotPresent"` |  |
-| tjeneste.imageTags."r4.4.0-py313" | string | `"r4.4.0-py313-2026.12.08T09_58Z"` |  |
-| tjeneste.imageTags."r4.6.0-py313" | string | `"r4.6.0-py313-2026.12.21T02_20Z"` |  |
-| tjeneste.version | string | `"r4.6.0-py313"` |  |
+| tjeneste.version | string | `"r4.6.0-py313-2026.12.08T09_59Z"` |  |
 | tolerations | list | `[]` |  |
 | userAttributes.environmentVariableName | string | `"OIDC_TOKEN"` |  |
 | userAttributes.userAttribute | string | `"access_token"` |  |
