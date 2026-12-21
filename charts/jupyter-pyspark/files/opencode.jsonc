@@ -5,7 +5,7 @@
     "/etc/opencode/AGENTS.md"
   ],
   "update": "disable", // Disable opencode autoupdates
-  "model": "vertex/gemini-3.5-flash",
+  "model": "vertex/gemini-helium",
   // We define our own custom provider so that we can allowlist it and a couple of models
   "providers": {
     "vertex": {
@@ -17,8 +17,9 @@
       },
       // Allowed models
       "models": {
-        "gemini-3.5-flash": {},
-        "gemini-4-argon": {}
+        "gemini-helium": { "modelID": "google/gemini-helium", "name": "Gemini Helium" },
+        "gemini-4-neon": { "modelID": "google/gemini-4-neon", "name": "Gemini 4 Neon" },
+        "gemini-4-carbon": { "modelID": "google/gemini-4-carbon", "name": "Gemini 4 Carbon" }
       }
     }
   },
