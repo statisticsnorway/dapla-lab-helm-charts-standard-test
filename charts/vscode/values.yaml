@@ -1,7 +1,10 @@
 global:
   suspend: false
 tjeneste:
-  version: r4.6.0-py313-2026.12.08T09_59Z
+  version: r4.6.0-py313
+  imageTags:
+    r4.6.0-py313: r4.6.0-py313-2026.12.21T02_20Z
+    r4.4.0-py313: r4.4.0-py313-2026.12.21T02_20Z
   image:
     pullPolicy: IfNotPresent
 security:

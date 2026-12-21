@@ -79,7 +79,7 @@ spec:
         - name: {{ .Chart.Name | quote }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
-          image: {{ printf "europe-north1-docker.pkg.dev/artifact-registry-5n/dapla-lab-docker/onyxia/vscode:%v" .Values.tjeneste.version | quote }}
+          image: {{ include "vscode.image" . | quote }}
           command: ["/bin/sh","-c"]
           args: [{{ printf "%v /usr/bin/code-server --host 0.0.0.0 --auth none --disable-file-downloads --disable-telemetry --disable-update-check --extensions-dir /home/%v/.local/share/code-server/extensions --user-data-dir /home/%v/work/.local/share/code-server" .Values.init.standardInitPath .Values.environment.user .Values.environment.user | quote }}]
           imagePullPolicy: {{ .Values.tjeneste.image.pullPolicy | quote }}
