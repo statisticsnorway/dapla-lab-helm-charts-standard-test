@@ -1,6 +1,6 @@
 # datadoc-editor
 
-![Version: 0.15.8](https://img.shields.io/badge/Version-0.15.8-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 0.15.9](https://img.shields.io/badge/Version-0.15.9-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
 Applikasjon for å dokumentere datasett i SSB.
 
@@ -15,7 +15,7 @@ Applikasjon for å dokumentere datasett i SSB.
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://statisticsnorway.github.io/dapla-lab-helm-charts-library | library-chart | 4.4.8 |
+| https://statisticsnorway.github.io/dapla-lab-helm-charts-library | library-chart | 4.9.0 |
 
 ## Values
 
