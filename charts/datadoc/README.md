@@ -15,7 +15,7 @@ Applikasjon for å dokumentere datasett i SSB.
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://statisticsnorway.github.io/dapla-lab-helm-charts-library | library-chart | 4.4.8 |
+| https://statisticsnorway.github.io/dapla-lab-helm-charts-library | library-chart | 4.9.0 |
 
 ## Values
 

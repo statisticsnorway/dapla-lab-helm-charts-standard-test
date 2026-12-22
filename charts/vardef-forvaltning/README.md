@@ -15,7 +15,7 @@ Tilrettelagt Jupyterlab for enkel forvaltning av Vardef med notebooks. Inneholde
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://statisticsnorway.github.io/dapla-lab-helm-charts-library | library-chart | 4.4.9 |
+| https://statisticsnorway.github.io/dapla-lab-helm-charts-library | library-chart | 4.9.0 |
 
 ## Values
 
