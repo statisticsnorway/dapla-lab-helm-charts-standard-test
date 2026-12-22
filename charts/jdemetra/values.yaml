@@ -1,7 +1,10 @@
 global:
   suspend: false
 tjeneste:
-  version: jd2.2.5-2026.12.08T09_05Z
+  version: jd2.2.5
+  imageTags:
+    jd2.2.5: jd2.2.5-2026.12.08T09_05Z
+    jd3.9.0: jd3.9.0-2026.12.08T09_04Z
   pullPolicy: Always
 security:
   networkPolicy:

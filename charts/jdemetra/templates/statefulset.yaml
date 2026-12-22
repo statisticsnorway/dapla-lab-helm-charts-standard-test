@@ -61,7 +61,7 @@ spec:
         - name: {{ .Chart.Name | quote }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
-          image: {{ printf "europe-north1-docker.pkg.dev/artifact-registry-5n/dapla-lab-docker/onyxia/jdemetra:%v" .Values.tjeneste.version | quote }}
+          image: {{ include "jdemetra.image" . | quote }}
           command: ["/bin/sh","-c"]
           args: [{{ printf "%v /opt/jdemetra-init.sh" .Values.init.standardInitPath | quote }}]
           imagePullPolicy: {{ .Values.tjeneste.pullPolicy | quote }}

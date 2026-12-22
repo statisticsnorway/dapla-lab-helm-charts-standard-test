@@ -78,7 +78,7 @@ spec:
         - name: {{ .Chart.Name | quote }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
-          image: {{ printf "europe-north1-docker.pkg.dev/artifact-registry-5n/dapla-lab-docker/onyxia/jupyter-pyspark:%v" .Values.tjeneste.version | quote }}
+          image: {{ include "jupyter-pyspark.image" . | quote }}
           command: ["/bin/sh","-c"]
           args: [{{ printf "%v /usr/local/bin/spark-init.sh jupyter lab --no-browser --ip 0.0.0.0 -LabApp.token='' --ContentsManager.allow_hidden=True" .Values.init.standardInitPath | quote }}]
           imagePullPolicy: {{ .Values.tjeneste.image.pullPolicy | quote }}
@@ -89,7 +89,7 @@ spec:
                 fieldRef:
                   fieldPath: metadata.name
             - name: IMAGE_NAME
-              value: {{ printf "europe-north1-docker.pkg.dev/artifact-registry-5n/dapla-lab-docker/onyxia/jupyter-pyspark:%v" .Values.tjeneste.version | quote }}
+              value: {{ include "jupyter-pyspark.image" . | quote }}
             - name: DAPLA_ENVIRONMENT
               value: {{ .Values.deployEnvironment | quote }}
             - name: DAPLA_REGION

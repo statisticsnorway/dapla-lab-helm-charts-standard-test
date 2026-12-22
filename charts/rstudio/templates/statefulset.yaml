@@ -79,7 +79,7 @@ spec:
         - name: {{ .Chart.Name | quote }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
-          image: {{ printf "europe-north1-docker.pkg.dev/artifact-registry-5n/dapla-lab-docker/onyxia/rstudio:%v" .Values.tjeneste.version | quote }}
+          image: {{ include "rstudio.image" . | quote }}
           command: ["/bin/sh","-c"]
           args: [{{ printf "%v /init" .Values.init.standardInitPath | quote }}]
           imagePullPolicy: {{ .Values.tjeneste.image.pullPolicy | quote }}
@@ -90,7 +90,7 @@ spec:
                 fieldRef:
                   fieldPath: metadata.name
             - name: IMAGE_NAME
-              value: {{ printf "europe-north1-docker.pkg.dev/artifact-registry-5n/dapla-lab-docker/onyxia/rstudio:%v" .Values.tjeneste.version | quote }}
+              value: {{ include "rstudio.image" . | quote }}
             - name: DAPLA_ENVIRONMENT
               value: {{ .Values.deployEnvironment | quote }}
             - name: DAPLA_REGION

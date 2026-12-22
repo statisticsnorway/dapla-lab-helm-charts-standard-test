@@ -1,7 +1,10 @@
 global:
   suspend: false
 tjeneste:
-  version: r4.6.0-2026.12.08T09_34Z
+  version: r4.6.0
+  imageTags:
+    r4.6.0: r4.6.0-2026.12.08T09_34Z
+    r4.4.0: r4.4.0-2026.12.08T10_36Z
   image:
     pullPolicy: IfNotPresent
 security:

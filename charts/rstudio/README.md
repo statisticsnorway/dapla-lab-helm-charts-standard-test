@@ -1,6 +1,6 @@
 # rstudio
 
-![Version: 0.15.38](https://img.shields.io/badge/Version-0.15.38-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 0.15.39](https://img.shields.io/badge/Version-0.15.39-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
 Minimal RStudio med R. Brukeren kan selv installere pakker.
 
@@ -100,7 +100,9 @@ Minimal RStudio med R. Brukeren kan selv installere pakker.
 | statbankTestBaseUrl | string | `""` |  |
 | statbankTestEncryptUrl | string | `""` |  |
 | tjeneste.image.pullPolicy | string | `"IfNotPresent"` |  |
-| tjeneste.version | string | `"r4.6.0-2026.12.08T09_34Z"` |  |
+| tjeneste.imageTags."r4.4.0" | string | `"r4.4.0-2026.12.08T10_36Z"` |  |
+| tjeneste.imageTags."r4.6.0" | string | `"r4.6.0-2026.12.08T09_34Z"` |  |
+| tjeneste.version | string | `"r4.6.0"` |  |
 | tolerations | list | `[]` |  |
 | userAttributes.environmentVariableName | string | `"OIDC_TOKEN"` |  |
 | userAttributes.userAttribute | string | `"access_token"` |  |

@@ -46,15 +46,16 @@
   {"marimo-dashboard" "marimo"
    "parqueditor" "marimo"})
 
-(defn process-tags [artifact]
+(defn latest-tags
+  "Pairs of [configured-tag latest-GAR-tag], in artifact->tags order."
+  [artifact]
   (shell "gcloud" "config" "set" "project" GAR-project-id) ; ensure we're in the GAR project
   (let [gar-tags (fetch-artifact-tags artifact)]
     (->> (artifact->tags artifact)
-         ;; latest GAR tag per configured tag, in artifact->tags order (gar-tags are sorted)
-         (keep (fn [tag] (last (filter #(str/includes? % tag) gar-tags))))
-         (map strip-gar-path)
-         (interleave [:default :secondary])
-         (apply array-map))))
+         ;; latest GAR tag per configured tag (gar-tags are sorted)
+         (keep (fn [tag]
+                 (when-let [latest (last (filter #(str/includes? % tag) gar-tags))]
+                   [tag (strip-gar-path latest)]))))))
 
 (def yaml-encoding-options
   {:dumper-options {:flow-style :block
@@ -62,7 +63,9 @@
                     :indent-with-indicator true}})
 
 (defn update-helm-chart-values
-  "Update image tags in values yaml and schema files."
+  "Update image tags in values yaml and schema files.
+  Charts with `tjeneste.imageTags` in values.yaml let users select the configured tag
+  (e.g. \"r4.6.0-py313\"), which the chart maps to the latest image tag via `tjeneste.imageTags`."
   [chart-dir]
   (let [schema-filepath (str (fs/path chart-dir "values.schema.json"))
         values-filepath (str (fs/path chart-dir "values.yaml"))
@@ -70,12 +73,17 @@
         values (yaml/parse-string (slurp values-filepath))
         chart (str (.getFileName (fs/path chart-dir)))
         artifact (get chart->artifact chart chart)
-        {:keys! [default] :as new-tags} (process-tags artifact)
+        tag-pairs (latest-tags artifact)
+        image-tags? (contains? (:tjeneste values) :imageTags)
+        selectable (map (if image-tags? first second) tag-pairs)
+        default (first selectable)
         updated-values-schema
         (-> values-schema
             (update-in [:properties :tjeneste :properties :version :default] (constantly default))
-            (update-in [:properties :tjeneste :properties :version :listEnum] (constantly (vals new-tags))))
-        updated-values (update-in values [:tjeneste :version] (constantly default))]
+            (update-in [:properties :tjeneste :properties :version :listEnum] (constantly selectable)))
+        updated-values
+        (cond-> (update-in values [:tjeneste :version] (constantly default))
+          image-tags? (assoc-in [:tjeneste :imageTags] (into (array-map) tag-pairs)))]
     (spit schema-filepath (json/encode updated-values-schema {:pretty true}))
     (spit values-filepath (yaml/generate-string updated-values yaml-encoding-options))))
 
