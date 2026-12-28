@@ -1,6 +1,6 @@
 # parqueditor
 
-![Version: 0.0.22](https://img.shields.io/badge/Version-0.0.22-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 0.0.23](https://img.shields.io/badge/Version-0.0.23-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
 Enkelt grafisk grensesnitt for editering av Parquedit-tabeller.
 
@@ -100,7 +100,7 @@ Enkelt grafisk grensesnitt for editering av Parquedit-tabeller.
 | tjeneste.enableMarimoStudio | bool | `true` |  |
 | tjeneste.image.pullPolicy | string | `"IfNotPresent"` |  |
 | tjeneste.repository | string | `"ssb-parquedit-dashboard"` |  |
-| tjeneste.version | string | `"latest-2026.12.08T09_05Z"` |  |
+| tjeneste.version | string | `"latest-2026.12.28T11_05Z"` |  |
 | tolerations | list | `[]` |  |
 | userAttributes.environmentVariableName | string | `"OIDC_TOKEN"` |  |
 | userAttributes.userAttribute | string | `"access_token"` |  |
