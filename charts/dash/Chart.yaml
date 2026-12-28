@@ -1,0 +1,17 @@
+apiVersion: v2
+name: dash
+description: Dash-applikasjoner.
+keywords:
+  - Dash
+  - Dashboard
+  - Python
+home: https://manual.dapla.ssb.no/statistikkere/appendix/dashboard.html
+sources:
+  - https://github.com/statisticsnorway/dapla-lab-images
+  - https://github.com/statisticsnorway/dapla-lab-helm-charts-library
+type: application
+version: 0.1.0
+dependencies:
+  - name: library-chart
+    version: 4.9.1
+    repository: https://statisticsnorway.github.io/dapla-lab-helm-charts-library
