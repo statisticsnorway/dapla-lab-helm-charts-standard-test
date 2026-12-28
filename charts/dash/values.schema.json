@@ -20,13 +20,13 @@
       }
     },
     "tjeneste" : {
-      "title" : "Marimo-dashboard",
-      "description" : "Konfigurer Marimo-dashboard",
+      "title" : "Dash-applikasjon",
+      "description" : "Konfigurer Dash-applikasjon",
       "type" : "object",
       "properties" : {
         "githubRepo" : {
-          "title" : "Dashboard-repo",
-          "description" : "Github-repository som skal klones ved oppstart",
+          "title" : "App-repo",
+          "description" : "GitHub-repository som skal klones ved oppstart",
           "type" : "string",
           "default" : ""
         },
