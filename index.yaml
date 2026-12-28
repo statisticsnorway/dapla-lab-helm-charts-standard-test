@@ -1,5 +1,27 @@
 apiVersion: v1
 entries:
+  dash:
+  - apiVersion: v2
+    created: "2026-12-28T14:08:23.345737822Z"
+    dependencies:
+    - name: library-chart
+      repository: https://statisticsnorway.github.io/dapla-lab-helm-charts-library
+      version: 4.9.1
+    description: Dash-applikasjoner.
+    digest: 52edcc0e192a055884318232896979b0edce8452022ee81dcf92abd8af6b5133
+    home: https://manual.dapla.ssb.no/statistikkere/appendix/dashboard.html
+    keywords:
+    - Dash
+    - Dashboard
+    - Python
+    name: dash
+    sources:
+    - https://github.com/statisticsnorway/dapla-lab-images
+    - https://github.com/statisticsnorway/dapla-lab-helm-charts-library
+    type: application
+    urls:
+    - https://github.com/statisticsnorway/dapla-lab-helm-charts-standard-test/releases/download/dash-0.1.0/dash-0.1.0.tgz
+    version: 0.1.0
   datadoc-editor:
   - apiVersion: v2
     created: "2026-12-23T08:22:03.959269355Z"
@@ -20078,4 +20100,4 @@ entries:
     urls:
     - https://github.com/statisticsnorway/dapla-lab-helm-charts-standard-test/releases/download/vscode-python-0.15.0/vscode-python-0.15.0.tgz
     version: 0.15.0
-generated: "2026-12-28T12:28:56.578358141Z"
+generated: "2026-12-28T14:08:23.34687173Z"
