@@ -24,13 +24,6 @@
       "description" : "Konfigurer Parqueditor",
       "type" : "object",
       "properties" : {
-        "enableMarimoStudio" : {
-          "type" : "boolean",
-          "default" : true,
-          "x-onyxia" : {
-            "hidden" : true
-          }
-        },
         "repository" : {
           "description" : "App-repository",
           "type" : "string",
