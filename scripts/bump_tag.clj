@@ -40,7 +40,7 @@
      "jupyter-pyspark" ["py313-spark4.1.2"]
      "vscode" r-and-python-tags
      "rstudio" ["r4.6.0" "r4.4.0"]
-     "uv" ["latest"]
+     "uv" ["latest"]}))
 
 (def chart->artifact
   {"marimo" "uv"
