@@ -44,6 +44,7 @@
 
 (def chart->artifact
   {"marimo" "uv"
+   "dash" "uv"
    "marimo-dashboard" "uv"
    "parqueditor" "uv"})
 
@@ -147,6 +148,7 @@
    "jupyter-pyspark"
    "vscode"
    "rstudio"
+   "dash"
    "marimo"
    "marimo-dashboard"
    "parqueditor"])
