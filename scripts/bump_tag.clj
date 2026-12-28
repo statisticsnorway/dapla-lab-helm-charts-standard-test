@@ -140,8 +140,19 @@
   (update-helm-chart-values chart-dir)
   (bump-helm-chart-version chart-dir))
 
+(def all-chart-names
+  ["jdemetra"
+   "jupyter"
+   "jupyter-playground"
+   "jupyter-pyspark"
+   "vscode"
+   "rstudio"
+   "marimo"
+   "marimo-dashboard"
+   "parqueditor"])
+
 (def all-charts "List of all helm charts."
-  (map #(str "./charts/" %) (keys artifact->tags)))
+  (map #(str "./charts/" %) all-chart-names))
 
 (defn update-helm-charts-deps
   "Update the dependencies of given helm charts."
