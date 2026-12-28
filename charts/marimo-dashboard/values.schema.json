@@ -41,8 +41,8 @@
         "version" : {
           "description" : "Marimo-versjon",
           "type" : "string",
-          "default" : "latest-2026.12.08T09_05Z",
-          "listEnum" : [ "latest-2026.12.08T09_05Z" ],
+          "default" : "latest-2026.12.28T11_05Z",
+          "listEnum" : [ "latest-2026.12.28T11_05Z" ],
           "render" : "list",
           "pattern" : "^[a-zA-Z0-9-_.:/]+$",
           "x-onyxia" : {

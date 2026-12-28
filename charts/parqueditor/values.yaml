@@ -3,7 +3,7 @@ global:
 tjeneste:
   enableMarimoStudio: true
   repository: ssb-parquedit-dashboard
-  version: latest-2026.12.08T09_05Z
+  version: latest-2026.12.28T11_05Z
   image:
     pullPolicy: IfNotPresent
 security:
