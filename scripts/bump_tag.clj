@@ -40,11 +40,14 @@
      "jupyter-pyspark" ["py313-spark4.1.2"]
      "vscode" r-and-python-tags
      "rstudio" ["r4.6.0" "r4.4.0"]
-     "marimo" ["latest"]}))
+     "marimo" ["latest"]
+     "marimo-dashboard" ["latest"]
+     "parqueditor" ["latest"]}))
 
 (def chart->artifact
-  {"marimo-dashboard" "marimo"
-   "parqueditor" "marimo"})
+  {"marimo" "uv"
+   "marimo-dashboard" "uv"
+   "parqueditor" "uv"})
 
 (defn latest-tags
   "Pairs of [configured-tag latest-GAR-tag], in artifact->tags order."
