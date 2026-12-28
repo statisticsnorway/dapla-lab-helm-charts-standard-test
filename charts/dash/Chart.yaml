@@ -1,12 +1,11 @@
 apiVersion: v2
-name: marimo-dashboard
-description: Dashboards med Marimo notebooks.
-icon: https://raw.githubusercontent.com/marimo-team/marimo/main/docs/_static/marimo-logotype-thick.svg
+name: dash
+description: Dash-applikasjoner.
 keywords:
-  - Marimo
+  - Dash
   - Dashboard
   - Python
-home: https://manual.dapla.ssb.no/statistikkere/marimo-dashboard.html
+home: https://manual.dapla.ssb.no/statistikkere/appendix/dashboard.html
 sources:
   - https://github.com/statisticsnorway/dapla-lab-images
   - https://github.com/statisticsnorway/dapla-lab-helm-charts-library
