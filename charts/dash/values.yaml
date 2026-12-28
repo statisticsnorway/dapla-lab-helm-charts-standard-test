@@ -2,7 +2,7 @@ global:
   suspend: false
 tjeneste:
   githubRepo: ''
-  startupCommand: edit
+  appPath: app.py
   version: latest-2026.12.28T11_05Z
   image:
     pullPolicy: IfNotPresent
@@ -68,7 +68,7 @@ networking:
   type: ClusterIP
   clusterIP: None
   service:
-    port: 8080
+    port: 8000
 istio:
   enabled: false
   gateways:

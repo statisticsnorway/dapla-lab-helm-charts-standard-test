@@ -30,13 +30,11 @@
           "type" : "string",
           "default" : ""
         },
-        "startupCommand" : {
-          "title" : "Oppstartsmåte",
-          "description" : "Velg om Marimo skal starte i redigeringsmodus eller kjøremodus",
+        "appPath" : {
+          "title" : "App-fil",
+          "description" : "Filsti til appen relativt til dashboards-mappen",
           "type" : "string",
-          "enum" : [ "edit", "run" ],
-          "enumNames" : [ "Edit-modus", "Run-modus" ],
-          "default" : "edit"
+          "default" : "app.py"
         },
         "version" : {
           "description" : "Marimo-versjon",
