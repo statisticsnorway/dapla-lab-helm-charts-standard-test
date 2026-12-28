@@ -71,7 +71,7 @@ spec:
         - name: {{ .Chart.Name | quote }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
-          image: {{ printf "europe-north1-docker.pkg.dev/artifact-registry-5n/dapla-lab-docker/onyxia/marimo:%v" .Values.tjeneste.version | quote }}
+          image: {{ printf "europe-north1-docker.pkg.dev/artifact-registry-5n/dapla-lab-docker/onyxia/uv:%v" .Values.tjeneste.version | quote }}
           command: ["/bin/sh","-c"]
           args:
             {{- /* Built with printf + quote to prevent YAML injection. The separators

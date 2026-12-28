@@ -40,11 +40,12 @@
      "jupyter-pyspark" ["py313-spark4.1.2"]
      "vscode" r-and-python-tags
      "rstudio" ["r4.6.0" "r4.4.0"]
-     "marimo" ["latest"]}))
+     "uv" ["latest"]}))
 
 (def chart->artifact
-  {"marimo-dashboard" "marimo"
-   "parqueditor" "marimo"})
+  {"marimo" "uv"
+   "marimo-dashboard" "uv"
+   "parqueditor" "uv"})
 
 (defn latest-tags
   "Pairs of [configured-tag latest-GAR-tag], in artifact->tags order."
@@ -139,8 +140,19 @@
   (update-helm-chart-values chart-dir)
   (bump-helm-chart-version chart-dir))
 
+(def all-chart-names
+  ["jdemetra"
+   "jupyter"
+   "jupyter-playground"
+   "jupyter-pyspark"
+   "vscode"
+   "rstudio"
+   "marimo"
+   "marimo-dashboard"
+   "parqueditor"])
+
 (def all-charts "List of all helm charts."
-  (map #(str "./charts/" %) (keys artifact->tags)))
+  (map #(str "./charts/" %) all-chart-names))
 
 (defn update-helm-charts-deps
   "Update the dependencies of given helm charts."
