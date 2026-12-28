@@ -3,6 +3,7 @@
 {{- $bucketEnv := dict "dev" "test" "test" "test" "prod" "prod" }}
 {{- $clonedRepoFolder := trimSuffix ".git" (last (splitList "/" .Values.tjeneste.githubRepo)) -}}
 {{- $projectFolder := trimSuffix "/" (printf "/home/%s/work/%s" .Values.environment.user $clonedRepoFolder) -}}
+{{- $appPath := printf "%s/dashboards/%s" $projectFolder .Values.tjeneste.appPath -}}
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -89,7 +90,7 @@ spec:
           image: {{ printf "europe-north1-docker.pkg.dev/artifact-registry-5n/dapla-lab-docker/onyxia/uv:%v" .Values.tjeneste.version | quote }}
           command: ["/bin/sh","-c"]
           args:
-            - {{ printf "%v uvx --with marimo==0.25.2 --with marimo-studio==0.4.2 marimo %v %v --sandbox --watch --host 0.0.0.0 --port 8080 --headless --no-token --allow-origins https://%s" .Values.init.standardInitPath .Values.tjeneste.startupCommand $projectFolder .Values.istio.hostname | quote }}
+            - {{ printf "%v uv run --script %s" .Values.init.standardInitPath $appPath | quote }}
           imagePullPolicy: {{ .Values.tjeneste.image.pullPolicy | quote }}
           env:
             {{- include "library-chart.commonEnvVars" . | nindent 12 }}
