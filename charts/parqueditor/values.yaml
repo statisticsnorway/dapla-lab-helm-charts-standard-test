@@ -50,7 +50,7 @@ marimo-dashboard:
     condaRepository: ''
   replicaCount: 1
   imagePullSecrets: []
-  nameOverride: ''
+  nameOverride: parqueditor
   fullnameOverride: ''
   serviceAccount:
     create: true
