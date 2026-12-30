@@ -45,7 +45,8 @@
 (def chart->artifact
   {"marimo" "uv"
    "dash" "uv"
-   "marimo-dashboard" "uv"})
+   "marimo-dashboard" "uv"
+   "parqueditor" "uv"})
 
 (defn latest-tags
   "Pairs of [configured-tag latest-GAR-tag], in artifact->tags order."
@@ -149,7 +150,8 @@
    "rstudio"
    "dash"
    "marimo"
-   "marimo-dashboard"])
+   "marimo-dashboard"
+   "parqueditor"])
 
 (def all-charts "List of all helm charts."
   (map #(str "./charts/" %) all-chart-names))
