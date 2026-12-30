@@ -1,6 +1,6 @@
 # parqueditor
 
-![Version: 0.0.23](https://img.shields.io/badge/Version-0.0.23-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 0.0.24](https://img.shields.io/badge/Version-0.0.24-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
 Enkelt grafisk grensesnitt for editering av Parquedit-tabeller.
 
@@ -15,98 +15,16 @@ Enkelt grafisk grensesnitt for editering av Parquedit-tabeller.
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://statisticsnorway.github.io/dapla-lab-helm-charts-library | library-chart | 4.9.1 |
+| file://../marimo-dashboard | marimo-dashboard | 1.1.10 |
 
 ## Values
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| affinity | object | `{}` |  |
-| autoscaling.enabled | bool | `false` |  |
-| autoscaling.maxReplicas | int | `100` |  |
-| autoscaling.minReplicas | int | `1` |  |
-| autoscaling.targetCPUUtilizationPercentage | int | `80` |  |
-| avansert.data.mountStandard | bool | `true` |  |
-| avansert.database.instance | string | `""` |  |
-| avansert.parquedit.enabled | bool | `true` |  |
-| avansert.parquedit.port | int | `5433` |  |
-| avansert.startupScript.scriptArgs | string | `""` |  |
-| avansert.startupScript.scriptPath | string | `""` |  |
-| dapla.group | string | `"dapla-felles-developers"` |  |
-| dapla.sharedBuckets | list | `[]` |  |
-| dapla.sourceData.reason | string | `""` |  |
-| dapla.sourceData.requestedDuration | string | `"4h"` |  |
-| daplaUser | string | `""` |  |
-| deployEnvironment | string | `"DEV"` |  |
-| diskplass.accessMode | string | `"ReadWriteOnce"` |  |
-| diskplass.enabled | bool | `true` |  |
-| diskplass.size | string | `"10Gi"` |  |
-| environment.group | string | `"users"` |  |
-| environment.user | string | `"onyxia"` |  |
-| fullnameOverride | string | `""` |  |
-| gitConfig.git.cache | string | `""` |  |
-| gitConfig.git.configMapName | string | `""` |  |
-| gitConfig.git.email | string | `""` |  |
-| gitConfig.git.enabled | bool | `false` |  |
-| gitConfig.git.name | string | `""` |  |
-| gitConfig.github.token | string | `""` |  |
-| global.suspend | bool | `false` |  |
-| imagePullSecrets | list | `[]` |  |
-| init.regionInit | string | `""` |  |
-| init.regionInitCheckSum | string | `""` |  |
-| init.standardInitPath | string | `"/opt/onyxia-init.sh"` |  |
-| istio.enabled | bool | `false` |  |
-| istio.gateways[0] | string | `"istio-namespace/example-gateway"` |  |
-| istio.hostname | string | `"chart-example.local"` |  |
-| kubernetes.enabled | bool | `true` |  |
-| maskinportenGuardianUrl | string | `""` |  |
-| nameOverride | string | `""` |  |
-| networking.clusterIP | string | `"None"` |  |
-| networking.service.port | int | `8080` |  |
-| networking.type | string | `"ClusterIP"` |  |
-| nodeSelector | object | `{}` |  |
-| oidc.enabled | bool | `true` |  |
-| oidc.secretName | string | `""` |  |
-| oidc.tokenExchangeUrl | string | `""` |  |
-| podAnnotations | object | `{}` |  |
-| podDisruptionBudget.enabled | bool | `true` |  |
-| podSecurityContext.fsGroup | int | `100` |  |
-| pseudoServiceUrl | string | `""` |  |
-| replicaCount | int | `1` |  |
-| repository.condaRepository | string | `""` |  |
-| repository.configMapName | string | `""` |  |
-| repository.pipRepository | string | `""` |  |
-| resources.cpu | string | `"200m"` |  |
-| resources.memory | string | `"4Gi"` |  |
-| security.allowlist.enabled | bool | `false` |  |
-| security.allowlist.ip | string | `"0.0.0.0/0"` |  |
-| security.networkPolicy.enabled | bool | `false` |  |
-| security.networkPolicy.from | list | `[]` |  |
-| security.oauth2.authenticatedEmails | string | `""` |  |
-| security.oauth2.clientId | string | `"my-client"` |  |
-| security.oauth2.oidcIssuerUrl | string | `"overwritten-by-onyxia"` |  |
-| security.oauth2.provider | string | `"keycloak-oidc"` |  |
-| security.serviceEntry.enabled | bool | `true` |  |
-| security.serviceEntry.hosts[0] | string | `"storage.googleapis.com"` |  |
-| securityContext | object | `{}` |  |
-| serviceAccount.annotations | object | `{}` |  |
-| serviceAccount.create | bool | `true` |  |
-| serviceAccount.name | string | `""` |  |
-| statbankBaseUrl | string | `""` |  |
-| statbankEncryptUrl | string | `""` |  |
-| statbankTestBaseUrl | string | `""` |  |
-| statbankTestEncryptUrl | string | `""` |  |
-| suvDaplaApiUrl | string | `""` |  |
-| tjeneste.enableMarimoStudio | bool | `true` |  |
-| tjeneste.image.pullPolicy | string | `"IfNotPresent"` |  |
-| tjeneste.repository | string | `"ssb-parquedit-dashboard"` |  |
-| tjeneste.version | string | `"latest-2026.12.28T11_05Z"` |  |
-| tolerations | list | `[]` |  |
-| userAttributes.environmentVariableName | string | `"OIDC_TOKEN"` |  |
-| userAttributes.userAttribute | string | `"access_token"` |  |
-| userAttributes.value | string | `""` |  |
-| userPreferences | object | `{}` |  |
-| whodatServiceUrl | string | `""` |  |
+| marimo-dashboard.avansert.parquedit.enabled | bool | `true` |  |
+| marimo-dashboard.nameOverride | string | `"parqueditor"` |  |
+| marimo-dashboard.tjeneste.githubRepo | string | `"https://github.com/statisticsnorway/ssb-parquedit-dashboard.git"` |  |
+| marimo-dashboard.tjeneste.startupCommand | string | `"run"` |  |
 
 ----------------------------------------------
 Autogenerated from chart metadata using [helm-docs v1.11.0](https://github.com/norwoodj/helm-docs/releases/v1.11.0)
