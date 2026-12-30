@@ -13640,6 +13640,26 @@ entries:
     version: 0.0.1
   parqueditor:
   - apiVersion: v2
+    created: "2026-12-30T14:57:38.336147106Z"
+    dependencies:
+    - name: library-chart
+      repository: https://statisticsnorway.github.io/dapla-lab-helm-charts-library
+      version: 4.9.1
+    description: Enkelt grafisk grensesnitt for editering av Parquedit-tabeller.
+    digest: c1e3a16f29a4f4a6965c331f251185eb87d2e3893572e71ca426aef628deeb05
+    home: https://manual.dapla.ssb.no/statistikkere/parqueditor.html
+    icon: https://raw.githubusercontent.com/marimo-team/marimo/main/docs/_static/marimo-logotype-thick.svg
+    keywords:
+    - Parquedit
+    name: parqueditor
+    sources:
+    - https://github.com/statisticsnorway/dapla-lab-images
+    - https://github.com/statisticsnorway/dapla-lab-helm-charts-library
+    type: application
+    urls:
+    - https://github.com/statisticsnorway/dapla-lab-helm-charts-standard-test/releases/download/parqueditor-0.0.25/parqueditor-0.0.25.tgz
+    version: 0.0.25
+  - apiVersion: v2
     created: "2026-12-30T14:01:37.534650538Z"
     dependencies:
     - name: marimo-dashboard
@@ -20120,4 +20140,4 @@ entries:
     urls:
     - https://github.com/statisticsnorway/dapla-lab-helm-charts-standard-test/releases/download/vscode-python-0.15.0/vscode-python-0.15.0.tgz
     version: 0.15.0
-generated: "2026-12-30T14:01:37.53536008Z"
+generated: "2026-12-30T14:57:38.336840672Z"
