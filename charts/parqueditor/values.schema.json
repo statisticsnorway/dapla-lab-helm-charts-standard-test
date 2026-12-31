@@ -15,7 +15,6 @@
       "description": "Konfigurer Git og Github for tjenesten",
       "type": "object",
       "x-onyxia": {
-        "hidden": false,
         "overwriteSchemaWith": "dapla/git-no-clone-repo.json"
       }
     },
@@ -25,6 +24,21 @@
       "type": "object",
       "x-onyxia": {
         "overwriteSchemaWith": "dapla/resources-ide.json"
+      }
+    },
+    "tjeneste": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "default": "latest",
+          "listEnum": [
+            "latest"
+          ]
+        }
+      },
+      "x-onyxia": {
+        "hidden": true
       }
     }
   }
