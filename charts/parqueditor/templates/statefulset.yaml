@@ -104,7 +104,7 @@ spec:
               value: {{ .Values.avansert.parquedit.port | int | toString | quote }}
             {{- end }}
             - name: DAPLA_SERVICE
-              value: MARIMO
+              value: PARQUEDITOR
             - name: GIT_REPOSITORY
               value: {{ .Values.tjeneste.githubRepo | quote }}
             - name: PASSWORD
