@@ -3,7 +3,7 @@ global:
 tjeneste:
   githubRepo: https://github.com/statisticsnorway/ssb-parquedit-dashboard.git
   startupCommand: run
-  version: latest
+  version: latest-2026.12.28T11_05Z
   image:
     pullPolicy: IfNotPresent
 security:
