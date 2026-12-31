@@ -1,17 +1,15 @@
 apiVersion: v2
-name: marimo-dashboard
-description: Dashboards med Marimo notebooks.
+name: parqueditor
+description: Enkelt grafisk grensesnitt for editering av Parquedit-tabeller.
 icon: https://raw.githubusercontent.com/marimo-team/marimo/main/docs/_static/marimo-logotype-thick.svg
 keywords:
-  - Marimo
-  - Dashboard
-  - Python
-home: https://manual.dapla.ssb.no/statistikkere/marimo-dashboard.html
+  - Parquedit
+home: https://manual.dapla.ssb.no/statistikkere/parqueditor.html
 sources:
   - https://github.com/statisticsnorway/dapla-lab-images
   - https://github.com/statisticsnorway/dapla-lab-helm-charts-library
 type: application
-version: 1.1.10
+version: 0.0.26
 dependencies:
   - name: library-chart
     version: 4.9.1
