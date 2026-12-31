@@ -1,10 +1,10 @@
-# parqueditor
+# marimo-dashboard
 
-![Version: 0.0.25](https://img.shields.io/badge/Version-0.0.25-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 1.1.10](https://img.shields.io/badge/Version-1.1.10-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
-Enkelt grafisk grensesnitt for editering av Parquedit-tabeller.
+Dashboards med Marimo notebooks.
 
-**Homepage:** <https://manual.dapla.ssb.no/statistikkere/parqueditor.html>
+**Homepage:** <https://manual.dapla.ssb.no/statistikkere/marimo-dashboard.html>
 
 ## Source Code
 
@@ -28,7 +28,7 @@ Enkelt grafisk grensesnitt for editering av Parquedit-tabeller.
 | autoscaling.targetCPUUtilizationPercentage | int | `80` |  |
 | avansert.data.mountStandard | bool | `true` |  |
 | avansert.database.instance | string | `""` |  |
-| avansert.parquedit.enabled | bool | `true` |  |
+| avansert.parquedit.enabled | bool | `false` |  |
 | avansert.parquedit.port | int | `5433` |  |
 | avansert.startupScript.scriptArgs | string | `""` |  |
 | avansert.startupScript.scriptPath | string | `""` |  |
@@ -97,9 +97,9 @@ Enkelt grafisk grensesnitt for editering av Parquedit-tabeller.
 | statbankTestBaseUrl | string | `""` |  |
 | statbankTestEncryptUrl | string | `""` |  |
 | suvDaplaApiUrl | string | `""` |  |
-| tjeneste.enableMarimoStudio | bool | `true` |  |
+| tjeneste.githubRepo | string | `""` |  |
 | tjeneste.image.pullPolicy | string | `"IfNotPresent"` |  |
-| tjeneste.repository | string | `"ssb-parquedit-dashboard"` |  |
+| tjeneste.startupCommand | string | `"edit"` |  |
 | tjeneste.version | string | `"latest-2026.12.28T11_05Z"` |  |
 | tolerations | list | `[]` |  |
 | userAttributes.environmentVariableName | string | `"OIDC_TOKEN"` |  |

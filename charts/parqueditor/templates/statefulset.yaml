@@ -1,8 +1,9 @@
 {{- $fullName := include "library-chart.fullname" . -}}
 {{- $teamName := trimSuffix "-data-admins" (trimSuffix "-developers" .Values.dapla.group) }}
 {{- $bucketEnv := dict "dev" "test" "test" "test" "prod" "prod" }}
-{{- $marimoVersion := "0.25.0" }}
-{{- $marimoStudioVersion := "0.2.3" }}
+{{- $clonedRepoFolder := trimSuffix ".git" (last (splitList "/" .Values.tjeneste.githubRepo)) -}}
+{{- $projectFolder := trimSuffix "/" (printf "/home/%s/work/%s" .Values.environment.user $clonedRepoFolder) -}}
+{{- $appPath := printf "%s/dashboards/app.py" $projectFolder -}}
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -25,7 +26,7 @@ spec:
   replicas: {{ .Values.replicaCount | int }}
   {{- end }}
 {{- end }}
-  serviceName: {{ include "library-chart.fullname" . | quote }}
+  serviceName: {{ include "library-chart.fullname" . }}
   selector:
     matchLabels:
       {{- include "library-chart.selectorLabels" . | nindent 6 }}
@@ -41,6 +42,9 @@ spec:
         {{- if (include "library-chart.repository.enabled"  .) }}
         checksum/repository: {{ include (print $.Template.BasePath "/configmap-repository.yaml") . | sha256sum }}
         {{- end }}
+        checksum/opencode: {{ include (print $.Template.BasePath "/configmap-opencode.yaml") . | sha256sum }}
+        checksum/agents: {{ include (print $.Template.BasePath "/configmap-agents.yaml") . | sha256sum }}
+        checksum/ssb-marimo: {{ include (print $.Template.BasePath "/configmap-ssb-marimo.yaml") . | sha256sum }}
         {{- with .Values.podAnnotations }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
@@ -60,30 +64,33 @@ spec:
           emptyDir:
             medium: Memory
             sizeLimit: 128Mi
+        - name: opencode-config
+          configMap:
+            name: {{ include "library-chart.fullname" . }}-opencode
+        - name: opencode-config-dir
+          emptyDir: {}
+        - name: agents-config
+          configMap:
+            name: {{ include "library-chart.fullname" . }}-agents
+        - name: ssb-marimo-config
+          configMap:
+            name: {{ include "library-chart.fullname" . }}-ssb-marimo
+            defaultMode: 0755
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      serviceAccountName: {{ include "library-chart.serviceAccountName" . | quote }}
+      serviceAccountName: {{ include "library-chart.serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       containers:
-        - name: {{ .Chart.Name | quote }}
+        - name: {{ .Chart.Name }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
           image: {{ printf "europe-north1-docker.pkg.dev/artifact-registry-5n/dapla-lab-docker/onyxia/uv:%v" .Values.tjeneste.version | quote }}
           command: ["/bin/sh","-c"]
           args:
-            {{- /* Built with printf + quote to prevent YAML injection. The separators
-                   reproduce exactly what the previous folded (>-) scalar rendered to. */}}
-            {{- $cmd := printf "%v uvx --with marimo==%v" .Values.init.standardInitPath $marimoVersion }}
-            {{- if .Values.tjeneste.enableMarimoStudio }}
-            {{- $cmd = printf "%v --with marimo-studio==%v " $cmd $marimoStudioVersion }}
-            {{- else }}
-            {{- $cmd = printf "%v\n" $cmd }}
-            {{- end }}
-            {{- $cmd = printf "%vmarimo@%v run --sandbox /home/%v/work/%v/dashboards/app.py --host 0.0.0.0 --port 8080 --headless --no-token" $cmd $marimoVersion .Values.environment.user .Values.tjeneste.repository }}
-            - {{ $cmd | quote }}
+            - {{ printf "%v uvx --with marimo==0.25.2 --with marimo-studio==0.4.2 marimo %v %v --sandbox --watch --host 0.0.0.0 --port 8080 --headless --no-token --allow-origins https://%s" .Values.init.standardInitPath .Values.tjeneste.startupCommand $appPath .Values.istio.hostname | quote }}
           imagePullPolicy: {{ .Values.tjeneste.image.pullPolicy | quote }}
           env:
             {{- include "library-chart.commonEnvVars" . | nindent 12 }}
@@ -112,13 +119,11 @@ spec:
               value: {{ .Values.avansert.parquedit.port | int | toString | quote }}
             {{- end }}
             - name: DAPLA_SERVICE
-              value: PARQUEDITOR
+              value: MARIMO
             - name: GIT_REPOSITORY
-              value: {{ printf "https://github.com/statisticsnorway/%v" .Values.tjeneste.repository | quote }}
+              value: {{ .Values.tjeneste.githubRepo | quote }}
             - name: PASSWORD
               value: ""
-            - name: MARIMO_PYTHON_VERSION
-              value: "3.12"
             - name: PROJECT_USER
               value: {{ .Values.environment.user | quote }}
             - name: PROJECT_GROUP
@@ -152,15 +157,15 @@ spec:
           envFrom:
             {{- if .Values.oidc.enabled }}
             - secretRef:
-                name: {{ include "library-chart.secretNameOidc" . | quote }}
+                name: {{ include "library-chart.secretNameOidc" . }}
             {{- end }}
             {{- if .Values.gitConfig.git.enabled }}
             - secretRef:
-                name: {{ include "library-chart.secretNameGit" . | quote }}
+                name: {{ include "library-chart.secretNameGit" . }}
             {{- end }}
             {{- if (include "library-chart.repository.enabled"  .) }}
             - configMapRef:
-                name: {{ include "library-chart.configMapNameRepository" . | quote }}
+                name: {{ include "library-chart.configMapNameRepository" . }}
             {{- end }}
           livenessProbe:
             httpGet:
@@ -180,6 +185,24 @@ spec:
             - mountPath: {{ printf "/home/%v/work" .Values.environment.user | quote }}
               subPath: work
               name: home
+            - mountPath: /etc/opencode
+              name: opencode-config-dir
+            - mountPath: /etc/opencode/opencode.jsonc
+              name: opencode-config
+              readOnly: true
+              subPath: opencode.jsonc
+            - mountPath: /etc/opencode/AGENTS.md
+              name: agents-config
+              readOnly: true
+              subPath: AGENTS.md
+            - mountPath: /opt/ssb-marimo.py
+              name: ssb-marimo-config
+              readOnly: true
+              subPath: ssb-marimo.py
+            - mountPath: /usr/local/bin/ssb-marimo
+              name: ssb-marimo-config
+              readOnly: true
+              subPath: ssb-marimo
             - mountPath: /dev/shm
               name: dshm
         - {{ include "library-chart.oauth2ProxyPod" . | indent 10 | trim }}
