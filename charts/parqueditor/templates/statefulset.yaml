@@ -26,7 +26,7 @@ spec:
   replicas: {{ .Values.replicaCount | int }}
   {{- end }}
 {{- end }}
-  serviceName: {{ include "library-chart.fullname" . }}
+  serviceName: {{ include "library-chart.fullname" . | quote }}
   selector:
     matchLabels:
       {{- include "library-chart.selectorLabels" . | nindent 6 }}
@@ -65,11 +65,11 @@ spec:
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      serviceAccountName: {{ include "library-chart.serviceAccountName" . }}
+      serviceAccountName: {{ include "library-chart.serviceAccountName" . | quote }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       containers:
-        - name: {{ .Chart.Name }}
+        - name: {{ .Chart.Name | quote }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
           image: {{ printf "europe-north1-docker.pkg.dev/artifact-registry-5n/dapla-lab-docker/onyxia/uv:%v" .Values.tjeneste.version | quote }}
@@ -142,15 +142,15 @@ spec:
           envFrom:
             {{- if .Values.oidc.enabled }}
             - secretRef:
-                name: {{ include "library-chart.secretNameOidc" . }}
+                name: {{ include "library-chart.secretNameOidc" . | quote }}
             {{- end }}
             {{- if .Values.gitConfig.git.enabled }}
             - secretRef:
-                name: {{ include "library-chart.secretNameGit" . }}
+                name: {{ include "library-chart.secretNameGit" . | quote }}
             {{- end }}
             {{- if (include "library-chart.repository.enabled"  .) }}
             - configMapRef:
-                name: {{ include "library-chart.configMapNameRepository" . }}
+                name: {{ include "library-chart.configMapNameRepository" . | quote }}
             {{- end }}
           livenessProbe:
             httpGet:
