@@ -1,8 +1,8 @@
 global:
   suspend: false
 tjeneste:
-  githubRepo: ''
-  startupCommand: edit
+  githubRepo: https://github.com/statisticsnorway/ssb-parquedit-dashboard.git
+  startupCommand: run
   version: latest-2026.12.28T11_05Z
   image:
     pullPolicy: IfNotPresent
@@ -103,7 +103,7 @@ avansert:
     scriptPath: ''
     scriptArgs: ''
   parquedit:
-    enabled: false
+    enabled: true
     port: 5433
   database:
     instance: ''
