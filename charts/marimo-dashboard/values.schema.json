@@ -35,7 +35,6 @@
           "description" : "Velg om Marimo skal starte i redigeringsmodus eller kjøremodus",
           "type" : "string",
           "enum" : [ "edit", "run" ],
-          "enumNames" : [ "Edit-modus", "Run-modus" ],
           "default" : "edit"
         },
         "version" : {
