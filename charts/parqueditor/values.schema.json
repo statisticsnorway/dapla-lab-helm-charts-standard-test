@@ -24,23 +24,18 @@
       "description" : "Konfigurer Parqueditor",
       "type" : "object",
       "properties" : {
-        "enableMarimoStudio" : {
-          "type" : "boolean",
-          "default" : true,
-          "x-onyxia" : {
-            "hidden" : true
-          }
-        },
-        "repository" : {
-          "description" : "App-repository",
+        "githubRepo" : {
+          "title" : "Dashboard-repo",
+          "description" : "Github-repository som skal klones ved oppstart",
           "type" : "string",
-          "default" : "ssb-parquedit-dashboard",
-          "listEnum" : [ "ssb-parquedit-dashboard" ],
-          "render" : "list",
-          "pattern" : "^[a-zA-Z0-9_.-]+$",
-          "x-onyxia" : {
-            "hidden" : true
-          }
+          "default" : ""
+        },
+        "startupCommand" : {
+          "title" : "Oppstartsmåte",
+          "description" : "Velg om Marimo skal starte i redigeringsmodus eller kjøremodus",
+          "type" : "string",
+          "enum" : [ "edit", "run" ],
+          "default" : "edit"
         },
         "version" : {
           "description" : "Marimo-versjon",
